@@ -1,6 +1,6 @@
 import pytest
 
-from economy.store import apply_discount, refund
+from economy.store import apply_discount, bundle_price, refund
 
 
 def test_apply_discount_reduces_price():
@@ -18,3 +18,7 @@ def test_refund_removes_coins():
 
 def test_refund_stops_at_zero_when_coins_were_already_spent():
     assert refund(20, 50) == 0
+
+
+def test_bundle_price_without_discount():
+    assert bundle_price([400, 600], discount_pct=0) == 1000
