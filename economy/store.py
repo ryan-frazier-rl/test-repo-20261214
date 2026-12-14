@@ -7,4 +7,4 @@ def apply_discount(price_cents: int, pct: int) -> int:
 
 def refund(balance: int, amount: int) -> int:
     """Remove coins from the player's balance after refunding a purchase."""
-    return balance - amount
+    return max(0, balance - amount)

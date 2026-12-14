@@ -14,3 +14,7 @@ def test_apply_discount_rejects_an_invalid_percentage():
 
 def test_refund_removes_coins():
     assert refund(100, 25) == 75
+
+
+def test_refund_stops_at_zero_when_coins_were_already_spent():
+    assert refund(20, 50) == 0
